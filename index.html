@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Roshan Zameer | Data Scientist</title>
-<meta name="description" content="Data scientist with 14 years in aviation planning. Forecasting and cost-priced decisions, with results reported honestly, weak spots included.">
+<meta name="description" content="Data scientist with 14 years in aviation planning. Forecasting and cost-priced decisions.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600&family=Wix+Madefor+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -309,7 +309,6 @@ html.intro-on #intro{display:block}
   <nav class="menu" aria-label="Sections">
     <a href="#top">Overview</a>
     <a href="#work">Case studies</a>
-    <a href="#honest">Honest limits</a>
     <a href="#journey">Journey</a>
     <a href="#skills">Skills</a>
     <a href="#contact">Links</a>
@@ -396,7 +395,6 @@ html.intro-on #intro{display:block}
       <h3>Intuitive Home: Can a Home Know Who Is Arriving Before They Do?</h3>
       <p>A smart-home pipeline end to end. Simulated device events from 60 homes flow over MQTT into a Parquet data lake, and SQL turns them into hourly features. On top sit a 3-hour-ahead presence forecast, anomaly alarms, a learned climate policy that cools before the resident arrives, and an agent with vector-store memory where a local language model only words the decision and never makes it. Privacy is tested: right-to-erasure is verified across the raw data, the features and the memory.</p>
       <div class="tags"><span class="tag">Python</span><span class="tag">DuckDB</span><span class="tag">MQTT</span><span class="tag">PyTorch</span><span class="tag">ChromaDB</span><span class="tag">Streamlit</span></div>
-      <div class="limit"><b>Honest limit:</b> every home is simulated, so the accuracy says how the method behaves on data with this structure, not how real homes behave. The climate saving (8%, 15.6 vs 17.0) is simulated energy plus a comfort penalty, not money. A plain kW threshold beat my Isolation Forest at the alert cut-off (93% vs 72% precision), so I kept both and show it on the dashboard. The agent&rsquo;s pre-cool rule was tuned on validation days only (F1 0.85).</div>
       <div class="linkrow"><a href="https://github.com/RoshanZameer-DS/intuitive-home" target="_blank" rel="noopener">Code</a><a href="https://intuitive-home.streamlit.app/" target="_blank" rel="noopener">Live dashboard</a></div>
     </div>
     <div class="card">
@@ -414,9 +412,8 @@ html.intro-on #intro{display:block}
     <div class="card">
       <div class="eyebrow">Aviation MRO planning &middot; real forecast, simulated supply side</div>
       <h3>Engine Shop Material Readiness Planner: Will the Parts Be Here When the Shop Needs Them?</h3>
-      <p>A planning demo. It takes a real engine remaining-life forecast (NASA C-MAPSS FD001, from my predictive-maintenance project) and turns it into an induction date with a range, then checks a 28-line parts list against stock and open orders. A 400-draw Monte Carlo gives the kit-ready date (P50 and P90) and the chance each part is late, plus a vendor chase list and an &ldquo;order today&rdquo; list. A release gate (open AD, missing SB, no certificate, wrong revision, unapproved PMA, life-limited part below minimum cycles) decides which serialized parts count as stock.</p>
+      <p>A planning demo on simulated parts data. It takes a real engine remaining-life forecast (NASA C-MAPSS FD001, from my predictive-maintenance project) and turns it into an induction date with a range, then checks a 28-line parts list against stock and open orders. A 400-draw Monte Carlo gives the kit-ready date (P50 and P90) and the chance each part is late, plus a vendor chase list and an &ldquo;order today&rdquo; list. A release gate (open AD, missing SB, no certificate, wrong revision, unapproved PMA, life-limited part below minimum cycles) decides which serialized parts count as stock.</p>
       <div class="tags"><span class="tag">Python</span><span class="tag">Monte Carlo</span><span class="tag">Streamlit</span><span class="tag">Plotly</span></div>
-      <div class="limit"><b>Honest limit:</b> every parts, stock, order and supplier figure is simulated (invented and seeded), not any shop&rsquo;s data; only the engine forecast is real. The default scenario shows 35 engines needing a visit, of which 9 are on track, 1 at risk and 25 late, partly because I made about one part in ten deliberately scarce. Cycles per day (0.6) and the quick-turn (30 cycles or fewer) and high-time (up to 60) cut-offs are my assumptions.</div>
       <div class="linkrow"><a href="https://github.com/RoshanZameer-DS/engine-shop-readiness" target="_blank" rel="noopener">Code</a><a href="https://engine-shop-readiness.streamlit.app/" target="_blank" rel="noopener">Live app (tap to wake if asleep)</a></div>
     </div>
     <div class="card">
@@ -436,7 +433,6 @@ html.intro-on #intro{display:block}
       <h3>Student Success Early Warning: Who Is Likely to Drop Out, and Who Should Get Which Support?</h3>
       <p>Scores 4,424 students&rsquo; dropout risk at three moments (enrolment, after semester 1, after semester 2), each using only what is known by then. It checks calibration and fairness by group, then solves an exact allocation (an integer program) of message nudges, fee counselling and advisor mentoring under a budget and an advisor-slot limit, and compares the plan with a plain &ldquo;highest risk first&rdquo; rule.</p>
       <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">Integer programming</span><span class="tag">Fairness audit</span><span class="tag">Streamlit</span></div>
-      <div class="limit"><b>Honest limit:</b> the data holds no record of any support being given, so how well each support works, what it costs and what a retained student is worth are my assumptions, set in the sidebar. The plan says what is best if they hold, not what works. At enrolment the score is 0.75 (it would be 0.81 with two fee columns of unknown timing, which I left out). The audit shows real gaps: with the riskiest 30% flagged after semester 1, students 25 or older are caught more often (85% vs 65%) but also wrongly flagged more (23% vs 7%), and women are caught less often than men (69% vs 79%). The optimiser beats the risk-first rule by about 1% to 34% depending on the scenario. One institution, so it may not transfer.</div>
       <div class="linkrow"><a href="https://github.com/RoshanZameer-DS/student-success-early-warning" target="_blank" rel="noopener">Code</a><a href="https://student-success-early-warning.streamlit.app/" target="_blank" rel="noopener">Live app (tap to wake if asleep)</a></div>
     </div>
     <div class="card">
@@ -456,7 +452,6 @@ html.intro-on #intro{display:block}
       <h3>Procurement Controls Monitor: Which Buyers Deserve a Second Look?</h3>
       <p>A continuous-controls-style review queue built on 163,474 Greek public contract awards. Four tests: buyers bunching just under the EUR 30k and 60k limits, split orders, payments above contract value, and duplicate payments. The output is a priced queue of 4,153 leads with a break-even hit rate, so a reviewer sees what each lead is worth chasing.</p>
       <div class="tags"><span class="tag">Python</span><span class="tag">Statistics</span><span class="tag">Empirical-null correction</span><span class="tag">Streamlit</span></div>
-      <div class="limit"><b>Honest limit:</b> a plain statistical test flagged 43 buyers; once corrected for how buyers legitimately differ, only 3 of 283 buyer-tests remained. A power study shows buyers with fewer than about 50 awards cannot be tested at all, so a quiet buyer is not a clean buyer. Hit rate, review cost and recoverable share are assumptions you can change in the app, and a lead is a question for a human, not a finding.</div>
       <div class="linkrow"><a href="https://github.com/RoshanZameer-DS/procurement-controls-monitor" target="_blank" rel="noopener">Code</a><a href="https://procurement-controls-monitor.streamlit.app/" target="_blank" rel="noopener">Live app</a></div>
     </div>
     <div class="card">
@@ -476,7 +471,6 @@ html.intro-on #intro{display:block}
       <h3>Aviation Airworthiness Directive Search: Does It Apply to This Aircraft?</h3>
       <p>A search tool over 293 FAA airworthiness directives from the Federal Register. It returns the directive's own text, section by section, with the AD number and a link. No language model writes the answers, so it cannot paraphrase a compliance time wrongly. Judged on 71 questions built from the directive text.</p>
       <div class="tags"><span class="tag">Python</span><span class="tag">BM25 &amp; TF-IDF</span><span class="tag">Retrieval evaluation</span><span class="tag">Streamlit</span></div>
-      <div class="limit"><b>Honest limit:</b> it holds 2026 directives only, so &ldquo;not found&rdquo; never means &ldquo;no directive exists&rdquo;. My questions share vocabulary with the text and I tuned the rules on the same set, so real use will score lower. It does not read serial-number ranges or service-bulletin status. A search aid, never an airworthiness decision. The evaluation also caught my own labelling error, and I fixed the question builder.</div>
       <div class="linkrow"><a href="https://github.com/RoshanZameer-DS/airworthiness-directive-assistant" target="_blank" rel="noopener">Code</a><a href="https://airworthiness-directive-assistant.streamlit.app/" target="_blank" rel="noopener">Live app</a></div>
     </div>
     <div class="card">
@@ -496,7 +490,6 @@ html.intro-on #intro{display:block}
       <h3>UK Payment Behaviour: Wait or Take Cash Now?</h3>
       <p>How many days will a large UK company take to pay its suppliers, and should a supplier wait for the money or take cash now at a fee? Trained on filings to March 2024, tested on 2025&ndash;2026 filings the model never saw (about 95,000 forecast pairs).</p>
       <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">Gradient boosting</span><span class="tag">Open Government Licence data</span></div>
-      <div class="limit"><b>Honest limit:</b> the saving comes from having any forecast, not from the fancy model (boosting beats "same as last time" by 0.0004 per 100). Across other fees and costs of funds it ranges from 0 to 0.29 per 100. Data are company averages, not invoices.</div>
       <div class="linkrow"><a href="https://github.com/RoshanZameer-DS/uk-payment-behaviour" target="_blank" rel="noopener">Code</a><a href="https://www.kaggle.com/code/roshanrz/uk-payment-behaviour-wait-or-take-cash-now" target="_blank" rel="noopener">Kaggle notebook</a><a href="https://uk-payment-behaviour.streamlit.app/" target="_blank" rel="noopener">Live app</a></div>
     </div>
     <div class="card reveal-chart">
@@ -516,7 +509,6 @@ html.intro-on #intro{display:block}
       <h3>Customer Retention Decision: Who Is Worth a Call?</h3>
       <p>Churn propensity on 7,043 telecom customers, then a priced rule: contact a customer only if the expected value of the call is positive. Includes the A/B test size needed to confirm it, and an audit of which groups the rule treats differently.</p>
       <div class="tags"><span class="tag">Python</span><span class="tag">Calibration</span><span class="tag">A/B test sizing</span><span class="tag">Group audit</span></div>
-      <div class="limit"><b>Honest limit:</b> the 30% save rate and the costs are assumptions. My first assumptions found nobody worth calling, so I changed them and said so. Senior citizens churn more (42% vs 24%), so the rule contacts about three in four of them.</div>
       <div class="linkrow"><a href="https://github.com/RoshanZameer-DS/customer-retention-decision" target="_blank" rel="noopener">Code</a><a href="https://www.kaggle.com/code/roshanrz/customer-retention-decision-who-is-worth-a-call" target="_blank" rel="noopener">Kaggle notebook</a><a href="https://customer-retention-decision.streamlit.app/" target="_blank" rel="noopener">Live app</a></div>
     </div>
     <div class="card">
@@ -536,7 +528,6 @@ html.intro-on #intro{display:block}
       <h3>Aviation Engine Predictive Maintenance</h3>
       <p>Remaining-life forecasts for jet engines on all four NASA C-MAPSS sets, then a decision layer: pull the engine, plan the visit, or keep flying, priced against a fixed-interval schedule. Two live dashboards, Docker, six tests including a proof that features never use future data.</p>
       <div class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">Docker</span><span class="tag">Remaining useful life</span></div>
-      <div class="limit"><b>Honest limit:</b> not state of the art (published deep models score lower on FD001). The 80% uncertainty bands cover only 54 to 70% of engines, and the saving shrinks when a failure costs more.</div>
       <div class="linkrow"><a href="https://github.com/RoshanZameer-DS/aviation-engine-predictive-maintenance" target="_blank" rel="noopener">Code</a><a href="https://aviation-engine-planner.streamlit.app/" target="_blank" rel="noopener">Live planner</a></div>
     </div>
     <div class="card">
@@ -556,7 +547,6 @@ html.intro-on #intro{display:block}
       <h3>Rider Incentive Uplift Engine: Is Targeting Worth Paying For?</h3>
       <p>An uplift analysis of a real randomised e-mail test (64,000 customers, three arms), used as a stand-in for a rider-incentive experiment. It checks the experiment is sound, measures the average effect, tests whether customers react differently, ranks them with uplift models and prices budget-aware targeting rules on the randomised assignment.</p>
       <div class="tags"><span class="tag">Python</span><span class="tag">statsmodels</span><span class="tag">Uplift models</span><span class="tag">Inverse-propensity weighting</span></div>
-      <div class="limit"><b>Honest limit:</b> the average effect is large and causal (+7.7 points of visits), but no targeting rule is proven better than e-mailing everyone. My pre-declared primary model did not beat random on spend. The stand-in data are retail e-mails, not riders, and margin and cost are assumptions.</div>
       <div class="linkrow"><a href="https://github.com/RoshanZameer-DS/rider-incentive-uplift" target="_blank" rel="noopener">Code</a><a href="https://rider-incentive-uplift.streamlit.app/" target="_blank" rel="noopener">Live app</a></div>
     </div>
     <div class="card">
@@ -576,7 +566,6 @@ html.intro-on #intro{display:block}
       <h3>Rider Growth Experiments: Do the Methods Recover the Truth?</h3>
       <p>A synthetic rider-city world where the true effect is planted, so every method can be graded: difference-in-differences against naive comparisons for a 20-city launch, an A/B toolkit (sample-ratio check, CUPED, power, clustering) and uplift targeting checked against the truth. Everything is repeated over 600 simulated worlds.</p>
       <div class="tags"><span class="tag">Python</span><span class="tag">Difference-in-differences</span><span class="tag">CUPED</span><span class="tag">Monte Carlo</span></div>
-      <div class="limit"><b>Honest limit:</b> it is a simulation with one launch week and a constant effect, which flatters the method. Parallel trends can be checked but never proven: when I break it, difference-in-differences is confidently wrong and its interval is right 0% of the time. One estimate was too noisy on first look; I fixed it and said so.</div>
       <div class="linkrow"><a href="https://github.com/RoshanZameer-DS/rider-growth-experiments" target="_blank" rel="noopener">Code</a><a href="https://rider-growth-experiments.streamlit.app/" target="_blank" rel="noopener">Live app</a></div>
     </div>
     <div class="card">
@@ -594,17 +583,6 @@ html.intro-on #intro{display:block}
     <div class="card reveal"><div class="eyebrow">Earlier</div><h3>Energy Forecast, PJM West</h3><div class="big grad">511 MW</div><p>Mean absolute error, about 8.7% of load across 143,206 hourly readings. A seasonal-average baseline scores the same, and the report says so.</p><div class="linkrow"><a href="https://github.com/RoshanZameer-DS/energy-consumption-forecast" target="_blank" rel="noopener">Code</a></div></div>
     <div class="card reveal"><div class="eyebrow">Earlier</div><h3>Bankruptcy Prevention</h3><div class="big grad">147 / 250</div><p>Rows were duplicates, so I cross-validated on the 103 unique rows to avoid leakage. Competitiveness drives about 52% of importance.</p><div class="linkrow"><a href="https://github.com/RoshanZameer-DS/bankruptcy-prevention" target="_blank" rel="noopener">Code</a><a href="https://huggingface.co/spaces/Roshanz/Bankruptcy_Prevention" target="_blank" rel="noopener">Live app</a></div></div>
     <div class="card reveal"><div class="eyebrow">Earlier</div><h3>Diabetes Prediction</h3><div class="big grad">AUC 0.813</div><p>Accuracy 70.8% and recall 50%, reported as measured. Leak-free preprocessing, automated tests and a Dockerfile.</p><div class="linkrow"><a href="https://github.com/RoshanZameer-DS/diabetes-prediction-app" target="_blank" rel="noopener">Code</a></div></div>
-  </div>
-</div></section>
-
-<section class="honest" id="honest"><div class="wrap">
-  <div class="eyebrow">How I work</div>
-  <h2>I report the bad news too</h2>
-  <p class="sub">In maintenance, you sign for what you checked. I carry the same habit into models: every project lists what it does not prove.</p>
-  <div class="hgrid">
-    <div class="card reveal"><b>0.0004</b><h3>The fancy model barely helped</h3><p>In the payment project, gradient boosting beat repeating last time's value by 0.0004 per 100 invoiced. I published that instead of hiding it.</p></div>
-    <div class="card reveal"><b>54&ndash;70%</b><h3>Bands that were too confident</h3><p>My aviation forecast bands were meant to cover 80% of engines. They covered 54 to 70%, so the repo and the notebook flag it.</p></div>
-    <div class="card reveal"><b>53 &rarr; 634</b><h3>A bug in my own live app</h3><p>The deployed bike app never sent hour, month, weekday and season to the model. I found it, fixed it and wrote it up.</p></div>
   </div>
 </div></section>
 
