@@ -357,7 +357,8 @@ html.intro-on #intro{display:block}
   <p class="sub">Each project predicts something, then asks what to do about it and what that costs. Numbers below are from the repositories; click through to check them.</p>
 
   <div class="tabs" role="tablist">
-    <button class="tab" role="tab" aria-selected="true" data-p="ih">Intuitive Home</button>
+    <button class="tab" role="tab" aria-selected="true" data-p="smp">School market</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="ih">Intuitive Home</button>
     <button class="tab" role="tab" aria-selected="false" data-p="eng">Engine shop readiness</button>
     <button class="tab" role="tab" aria-selected="false" data-p="stu">Student success</button>
     <button class="tab" role="tab" aria-selected="false" data-p="pro">Procurement controls</button>
@@ -369,8 +370,28 @@ html.intro-on #intro{display:block}
     <button class="tab" role="tab" aria-selected="false" data-p="avi">Aviation maintenance</button>
   </div>
 
+  <!-- School Market Planner -->
+  <div class="panel on" id="p-smp">
+    <div class="card">
+      <div class="eyebrow">Market planning &middot; real open data</div>
+      <h3>School Market Planner: Where Is Demand for Private Schools Growing?</h3>
+      <p>Takes 15 years of enrolment from Dubai&rsquo;s open private-school data and forecasts it three years ahead for each community. The forecast is tested on its own past before it is shown. A score ranks communities for a new premium school, with sliders for what matters to you and a check of how often each one stays in the top five when those priorities change. A map shows every school by rating and size.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">DuckDB</span><span class="tag">Backtesting</span><span class="tag">JavaScript</span><span class="tag">MapLibre</span></div>
+      <div class="limit"><b>Honest limit:</b> the data counts students enrolled, not waiting lists or empty seats, so this is served demand only. The 80% forecast range caught 76% of later outcomes, so it is slightly too narrow. Closed schools are missing from the file, which may overstate past growth. The score is a screening list, not a verdict.</div>
+      <div class="linkrow"><a href="https://github.com/RoshanZameer-DS/school-market-planner" target="_blank" rel="noopener">Code</a><a href="https://roshanzameer-ds.github.io/school-market-planner/" target="_blank" rel="noopener">Live site</a></div>
+    </div>
+    <div class="card">
+      <div class="chart" data-bars='[["Same as last year",4.21],["Damped trend",3.89],["Last five years continue",3.80],["Own + city growth",3.71,1]]' data-max="4.5" data-fmt="d2">
+        <h4>Forecast error 3 years ahead (scaled, lower is better)</h4><small>Tested on past years only; the chosen method is about 12% better than assuming no change</small><div class="bars"></div>
+      </div>
+      <div class="chart" data-bars='[["Schools already open",90,1],["New schools",10]]' data-max="100" data-fmt="int">
+        <h4>Where the added students came from since 2019 (%)</h4><small>Some of the first bar is recently opened schools still filling up</small><div class="bars"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Intuitive Home -->
-  <div class="panel on" id="p-ih">
+  <div class="panel" id="p-ih">
     <div class="card">
       <div class="eyebrow">Smart-home analytics &middot; fully simulated data</div>
       <h3>Intuitive Home: Can a Home Know Who Is Arriving Before They Do?</h3>
